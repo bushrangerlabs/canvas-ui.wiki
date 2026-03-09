@@ -28,7 +28,22 @@ You are now in **Edit Mode** on your new empty canvas.
 
 ---
 
-## Step 3 — Add Your First Widget
+## Step 3 — Set the View Resolution
+
+Before placing any widgets you must set the canvas resolution. Canvas UI uses a fixed-size pixel canvas — the resolution defines its dimensions, and widgets cannot be placed until this is configured.
+
+1. In the toolbar, click **Views** to open the Views panel
+2. Click the **Settings** (gear) icon next to your view name
+3. Set the **Width** and **Height** to match your target screen — e.g. `1920 × 1080` for a 1080p display or `1280 × 800` for a 10" tablet
+4. Click **Save**
+
+The canvas resizes to your chosen dimensions and is now ready for widgets.
+
+> **Tip:** Match the resolution to your actual display for pixel-perfect layouts. Common sizes: `1920 × 1080` (Full HD monitor / TV), `1280 × 800` (10" tablet), `800 × 480` (7" display).
+
+---
+
+## Step 4 — Add Your First Widget
 
 1. Click the **Widgets** button (grid icon) in the toolbar — the Widget Library panel opens on the left
 2. Browse the categories or use the search box
@@ -38,7 +53,7 @@ The widget appears on the canvas and is immediately selected (blue handles aroun
 
 ---
 
-## Step 4 — Configure the Widget (Inspector)
+## Step 5 — Configure the Widget (Inspector)
 
 When a widget is selected, the **Inspector Panel** opens on the right. This is where you configure every property of the widget.
 
@@ -49,7 +64,7 @@ For the Text widget:
 
 ---
 
-## Step 5 — Connect a Widget to a Home Assistant Entity
+## Step 6 — Connect a Widget to a Home Assistant Entity
 
 Let's add a widget that shows a live entity value.
 
@@ -61,7 +76,7 @@ Let's add a widget that shows a live entity value.
 
 ---
 
-## Step 6 — Control a Device
+## Step 7 — Control a Device
 
 1. Add a **Switch** widget
 2. In the Inspector, set **Entity ID** to a `switch.*`, `light.*`, or `input_boolean.*` entity
@@ -70,7 +85,7 @@ Let's add a widget that shows a live entity value.
 
 ---
 
-## Step 7 — Move and Resize Widgets
+## Step 8 — Move and Resize Widgets
 
 While in **Edit Mode**:
 
@@ -83,7 +98,7 @@ There is no grid — widgets can be placed anywhere, including overlapping each 
 
 ---
 
-## Step 8 — Exit Edit Mode and View Your Dashboard
+## Step 9 — Exit Edit Mode and View Your Dashboard
 
 Click the **pencil/edit icon** in the toolbar (or press **Escape**) to exit Edit Mode.
 
@@ -94,7 +109,7 @@ In **View Mode**:
 
 ---
 
-## Step 9 — Save Your Work
+## Step 10 — Save Your Work
 
 Canvas UI saves automatically as you make changes. You can also:
 - Use **Export View** in the View menu to save a JSON backup

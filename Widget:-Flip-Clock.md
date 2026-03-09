@@ -36,6 +36,29 @@ A mechanical-style flip clock with authentic 3D card-flip animation. Each digit 
 
 ---
 
+
+## Entity Binding
+
+Flip Clock displays live system time — no entity content binding is required.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Notes
 
 - The flip animation duration is 0.55 seconds — this is the authentic feel of a real Solari flip board

@@ -58,6 +58,30 @@ The Slider publishes its current value to the **Flow System** runtime store. Use
 
 ---
 
+
+## Entity Binding
+
+- **Label** — display dynamic text from an entity. Example: `{input_text.slider_label}`
+- **Value** — drive the slider's displayed position from a live entity state. Example: `{input_number.brightness}`
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - For a light dimmer without an entity, set min=0, max=255, and use a custom action via a flow

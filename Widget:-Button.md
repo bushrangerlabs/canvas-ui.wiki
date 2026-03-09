@@ -93,13 +93,31 @@ A clickable button that can trigger Home Assistant services, navigate between vi
 
 ---
 
+
 ## Entity Binding
 
-The following fields support the `{entity_id}` / `{entity_id.attribute}` binding syntax:
+The following fields support `{entity_id}` / `{entity_id.attribute}` binding expressions:
 
-- **Button Text** — show a dynamic label from an entity state
-- **Background Color** — change color based on an entity (entity must return a hex color string)
-- **Text Color** — change text color based on an entity
+- **Button Text (label)** — show a dynamic label from an entity state. Example: `{light.bedroom.state;array(Turn Off,Turn On)}`
+- **Background Color** — change button color from an entity (entity must return a CSS color value)
+- **Text Color** — change label color from an entity
+- **Icon Color** — change icon tint from an entity
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
 
 ---
 

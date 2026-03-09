@@ -76,6 +76,31 @@ The icon picker includes:
 
 ---
 
+
+## Entity Binding
+
+- **Icon** — binding expression that resolves to an icon identifier. Example: `{light.bedroom.state;array(LightOff,LightbulbOn)}`
+- **Color** — change the icon tint from an entity. Example: `{input_text.icon_color}`
+- **Entity ID** — controls the active/inactive color state (active when entity is `on`, `open`, `home`, or `unlocked`)
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - **Fill Animation** + a battery icon + `sensor.battery_level` entity = animated battery level indicator

@@ -41,6 +41,30 @@ Same 4-range system as the [Progress Bar](Widget:-Progress-Bar) — enable **Use
 
 ---
 
+
+## Entity Binding
+
+- **Entity ID** — drives the circle fill from a live entity state
+- **Value** — can hold a binding expression for computed progress
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - A large `strokeWidth` (30+) creates a solid filled disc effect instead of a thin ring

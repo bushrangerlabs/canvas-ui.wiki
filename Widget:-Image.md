@@ -43,6 +43,29 @@ Set **Camera Entity** to a `person.*` entity — it shows the person's profile p
 
 ---
 
+
+## Entity Binding
+
+- **Entity ID** — reads the `entity_picture` attribute for dynamic image URLs. Works with camera entities, person entities, and any entity that provides a picture URL.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - Use `object-fit: contain` for logos and icons to avoid cropping

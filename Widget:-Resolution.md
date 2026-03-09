@@ -38,6 +38,29 @@ Unusual ratios are displayed as calculated fractions.
 
 ---
 
+
+## Entity Binding
+
+Resolution is a reference-only widget that displays canvas dimensions — there are no entity content bindings.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Usage
 
 This widget is a **developer/designer tool** — add it temporarily to your canvas while positioning widgets for a specific screen size, then remove (or hide) it before deploying your view to users.

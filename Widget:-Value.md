@@ -39,6 +39,30 @@ Display a numeric entity value or static number with formatted output — decima
 
 ---
 
+
+## Entity Binding
+
+- **Entity ID** — the primary numeric value comes from this entity's state
+- **Static Value** — can hold a binding expression for advanced formatting. Example: `{sensor.temperature.state;round(1)}`
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Difference from Text Widget
 
 | | Text Widget | Value Widget |

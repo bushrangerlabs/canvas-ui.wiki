@@ -36,6 +36,29 @@ A group of radio buttons for single-selection from a list of options. Integrates
 
 ---
 
+
+## Entity Binding
+
+- **Entity ID** — determines the currently selected option by reading the entity's state. Selecting an option writes its value back to the entity.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Notes
 
 - The **Options** field is always the display text; the **Values** field is what gets sent to HA. This lets you show human-readable labels while sending machine-readable values (e.g. show `Living Room` but send `living_room`).

@@ -49,6 +49,29 @@ Size a Border widget to cover the entire canvas and set a background image URL o
 
 ---
 
+
+## Entity Binding
+
+Border has no content entity binding — it is a purely decorative widget. Use **Universal Style Bindings** (below) to drive border appearance from entity state.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - Use **Opacity** to create frosted-glass overlay effects

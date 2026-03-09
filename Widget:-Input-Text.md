@@ -42,6 +42,29 @@ The Input Text widget publishes its current value to the Flow System. Use a flow
 
 ---
 
+
+## Entity Binding
+
+- **Entity ID** — two-way sync with an `input_text.*` entity. The field shows the current entity value and writes changes back to HA on submit.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - With **Password Mode**, this works well for PIN/code entry forms on kiosk dashboards

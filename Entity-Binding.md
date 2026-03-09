@@ -17,66 +17,155 @@ The **Entity ID** field in most widgets handles the first type automatically. En
 
 ---
 
-## How to Bind a Property to an Entity
+## Binding Syntax
 
-In the Inspector, certain text fields support **entity binding** — you can tell them to use a live entity value instead of a static string.
+Type binding expressions directly into any bindable field using curly-brace syntax. The expression resolves live at runtime and updates whenever the referenced entity changes.
 
-### Template Syntax
-
-Type directly in any bindable field using curly-brace syntax:
+### Simple — State and Attributes
 
 ```
-{entity_id.attribute}
+{entity_id}                              → entity state (e.g. "21.5", "on")
+{entity_id.state}                        → same as above (explicit)
+{entity_id.attributes.attribute_name}   → any entity attribute
+{entity_id.ts}                           → last_updated as milliseconds timestamp
+{entity_id.lc}                           → last_changed as milliseconds timestamp
 ```
 
-| Template | What it returns |
+**Examples:**
+
+| Expression | Returns |
 |---|---|
-| `{sensor.temperature}` | The state of `sensor.temperature` (e.g. `21.5`) |
-| `{light.living_room.brightness}` | The `brightness` attribute of the light |
-| `{input_text.my_label}` | The state (text) of an `input_text` entity |
-| `{binary_sensor.door.state}` | The `state` attribute explicitly |
-
-You can combine static text and templates:
-```
-Temperature: {sensor.kitchen_temp}°C
-```
-
-### How to Enter a Binding
-
-Type the binding expression directly into the text field in the Inspector. There is no picker UI — you write the expression manually. The widget resolves it live at runtime whenever the referenced entity changes.
+| `{sensor.temperature}` | State of `sensor.temperature` (e.g. `21.5`) |
+| `{light.bedroom.brightness}` | The `brightness` attribute |
+| `{input_text.my_label}` | The text stored in an `input_text` helper |
+| `{sensor.temperature.ts}` | Last updated time as a Unix ms timestamp |
 
 ---
 
-## Where Binding is Supported
+### Operation Pipeline
 
-### Text Widget
-- **Static Text** field — show entity state as the widget text
-- **Text Color** — change text color with an entity (use hex value entities)
+Chain operations after the entity path using semicolons. Operations are applied left to right.
 
-### Button Widget
-- **Button Text (label)** — dynamic button labels
-- **Background Color** — change button color based on entity state
-- **Text Color** — change text color based on entity state
+```
+{entity_id;operation}
+{entity_id;op1;op2;op3}
+```
 
-### Icon Widget
-- **Icon** — change which icon is shown (use `mdi:iconname` format in entity state)
-- **Color** — change icon tint from entity
-- **Fill Entity** — drive the icon's fill animation from a numeric entity (0–100 range)
+| Operation | Description | Example |
+|---|---|---|
+| `round` | Round to nearest integer | `{sensor.temp;round}` |
+| `round(N)` | Round to N decimal places | `{sensor.temp;round(1)}` |
+| `*(N)` | Multiply | `{sensor.temp;*(1.8);+(32)}` |
+| `+(N)` | Add | `{sensor.temp;+(5)}` |
+| `-(N)` | Subtract | `{sensor.temp;-(273.15)}` |
+| `/(N)` | Divide | `{sensor.brightness;/(255);*(100)}` |
+| `min(N)` | Clamp to minimum | `{sensor.x;min(0)}` |
+| `max(N)` | Clamp to maximum | `{sensor.x;max(100)}` |
+| `floor` | Round down | `{sensor.temp;floor}` |
+| `ceil` | Round up | `{sensor.temp;ceil}` |
+| `sqrt` | Square root | `{sensor.x;sqrt}` |
+| `pow(N)` | Raise to power N | `{sensor.x;pow(2)}` |
+| `hex` / `HEX2` | Convert to hex string | `{sensor.x;/(100);*(255);HEX2}` |
+| `date(fmt)` | Format timestamp as date/time | `{sensor.ts;date(hh:mm)}` |
+| `array(a,b,c)` | Map numeric index to label | `{light.x.state;array(off,on)}` |
+| `json(key.sub)` | Navigate a JSON value | `{sensor.data;json(nested.key)}` |
+| `formatValue(N)` | Locale decimal formatting | `{sensor.x;formatValue(2)}` |
 
-### Slider Widget
-- **Value** — set the initial displayed position from an entity
+**Example — Celsius to Fahrenheit:**
+```
+{sensor.outdoor_temp.state;*(1.8);+(32);round(1)}°F
+```
 
-### Input Text Widget
-- **Entity ID** — two-way sync with `input_text.*` entities
+**Example — Battery percentage clamped to 0–100:**
+```
+{sensor.battery.state;min(0);max(100)}%
+```
 
-### Scrolling Text Widget
-- **Text** — scroll live entity state as ticker text
+---
+
+### Multi-Variable JS Expression
+
+Bind multiple entity values into a single JavaScript expression. Variables are declared as `name:entity.path` separated by semicolons before the JS expression.
+
+```
+{varA:entity_a.state;varB:entity_b.state;js expression here}
+```
+
+**Examples:**
+```
+{h:sensor.height.state;w:sensor.width.state;Math.sqrt(h*h+w*w)}
+
+{t:sensor.temp.state;Math.round(t*1.8+32)}°F
+
+{a:sensor.wh.state;b:sensor.wh_daily.state;((a/b)*100).toFixed(1)}%
+```
+
+---
+
+### Mixed Text (Multiple Bindings in One String)
+
+Multiple `{...}` expressions can appear anywhere in a single string value:
+
+```
+Temp: {sensor.temp.state;round(1)}°C  Humidity: {sensor.humidity.state}%
+Outside: {sensor.outdoor_temp} / Inside: {sensor.indoor_temp}
+```
+
+---
+
+## Universal Style Bindings (All 28 Widgets)
+
+Every widget's **Style** tab properties accept `{...}` binding expressions. This means you can drive widget appearance entirely from HA entity states or `input_text`/`input_select` helpers — no flows needed for dynamic theming.
+
+The following style properties support binding on **every widget**:
+
+| Style Property | What it controls | Example binding |
+|---|---|---|
+| `backgroundColor` | Widget background fill | `{input_text.accent_color}` |
+| `backgroundImage` | Background image URL | `{input_text.wallpaper_url}` |
+| `borderColor` | Border / outline color | `{input_text.border_color}` |
+| `borderStyle` | `solid`, `dashed`, `dotted`, `double` | `{input_select.border_type}` |
+| `backgroundSize` | `cover`, `contain`, pixel size | `{input_select.bg_size}` |
+| `backgroundPosition` | `center`, `top left`, etc. | `{input_text.bg_position}` |
+| `backgroundRepeat` | `no-repeat`, `repeat`, etc. | `{input_select.bg_repeat}` |
+
+> **Tip:** Create an `input_select` helper with options `solid` / `dashed` / `dotted` and bind it to `borderStyle` to let HA automations visually highlight any widget.
+
+---
+
+## Content Property Bindings (Per Widget)
+
+Beyond universal style, specific widget fields also accept binding expressions:
+
+| Widget | Bindable Content Fields |
+|---|---|
+| **Button** | `label`, `backgroundColor`, `textColor`, `iconColor` |
+| **Slider** | `label`, `value` |
+| **Knob** | `value` |
+| **Text** | `text` (full pipeline + mixed text support) |
+| **Value** | `value` |
+| **Icon** | `icon`, `color` |
+| **Progress Bar** | `value` |
+| **Progress Circle** | `value` |
+| **Scrolling Text** | `text` |
+| **Input Text** | `entity_id` (two-way sync with `input_text.*`) |
+| All others | Entity ID field for state/control + universal style |
+
+---
+
+## How to Enter a Binding in the Inspector
+
+1. Click the widget to select it
+2. Open the **Inspector** panel
+3. Find the field you want to bind
+4. Type the binding expression directly — e.g. `{sensor.temperature}` or `{sensor.temp.state;round(1)}°C`
+5. For **color fields**, type the expression in the text box next to the color swatch. The 🔗 icon appears when a binding is detected, and the color picker button is disabled while a binding is active.
 
 ---
 
 ## Conditional Colors and States
 
-A common pattern is changing a widget's appearance based on whether an entity is `on` or `off`. The **Icon Widget** does this natively with **Active Color** vs **Color** — it automatically switches to Active Color when the linked entity state is `on`, `open`, `home`, or `unlocked`.
+A common pattern is changing widget appearance based on entity state. The **Icon Widget** does this natively with **Active Color** vs **Color** — it automatically switches to Active Color when the linked entity state is `on`, `open`, `home`, or `unlocked`.
 
 For more complex condition-based styling, use the [Flow System](Flow-System) to set widget properties based on entity state conditions.
 
@@ -90,8 +179,7 @@ Most widgets have a dedicated **Entity ID** field. This handles the main entity 
 - A Switch's Entity ID controls what is toggled
 - A Value widget's Entity ID controls what number is displayed
 
-Entity binding in text fields is an *additional* layer for cases where you want to drive a property that isn't the main displayed value. For example:
-- A Button widget can have **Entity ID** to control what service is called *and* a binding in its **label** field to show a dynamic text from a different entity.
+Entity binding in text/color fields is an *additional* layer for cases where you want to drive a property that isn't the main displayed value. For example, a Button widget can use **Entity ID** to control what service is called *and* have a binding in its **label** field to show dynamic text from a different entity.
 
 ---
 
@@ -105,6 +193,8 @@ Entity binding in text fields is an *additional* layer for cases where you want 
 
 ## Tips
 
-- Use `input_text` helpers in HA to store display strings (widget labels, status messages) that you want to update via HA automations and then bind to Canvas UI widgets
+- Use `input_text` helpers to store display strings (labels, status messages) that HA automations update — then bind them to widget properties
 - Use `input_number` helpers to store values that flow into Gauge or Value widgets
-- The **Variable System** provides a Canvas-side alternative to input helpers for values that only need to exist in the dashboard (not in HA)
+- Use `input_select` helpers for properties like `borderStyle` or `backgroundSize` where the value is one of a fixed set
+- The [Variable System](Variable-System) is a Canvas-side alternative to input helpers for values that only need to exist in the dashboard
+- Combine pipeline operations for powerful computed displays: `{sensor.power.state;round(0)} W` or `{sensor.battery;min(0);max(100)}%`

@@ -62,6 +62,29 @@ When the entity changes color (from another controller, an automation, etc.), th
 
 ---
 
+
+## Entity Binding
+
+- **Entity ID** — reads the current color from the entity's state and writes color changes back on pick.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - Make the swatch large (100×100 or bigger) for touch screens — the small default size is designed for mouse-operated dashboards

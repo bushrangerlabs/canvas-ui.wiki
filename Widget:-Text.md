@@ -37,6 +37,30 @@ Display static text or live entity state values with full font customization.
 
 ---
 
+
+## Entity Binding
+
+- **Static Text** — full binding expression support including pipelines, multi-variable expressions and mixed text. Example: `Temp: {sensor.temperature;round(1)}°C`
+- **Entity ID** — when set, the widget sources its display value from this entity's state (the text template can reference it via `{entity.state}`)
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Notes
 
 - When **Entity ID** is set, it takes priority over **Static Text**

@@ -58,6 +58,29 @@ The widget shows relative date labels for easier reading:
 
 ---
 
+
+## Entity Binding
+
+- **Entity ID** — must reference a `calendar.*` entity. The widget reads upcoming events from the calendar entity.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - For a dark-themed dashboard, set Background Color to a dark shade and Text Color to white/light grey

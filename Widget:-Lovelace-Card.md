@@ -125,6 +125,29 @@ style: |
 
 ---
 
+
+## Entity Binding
+
+Widget content and entity configuration live inside `cardConfig` YAML — Canvas UI `entity_id` and `{...}` content bindings do not apply to the card itself. Use **Universal Style Bindings** (below) to drive the card's container appearance from entity state.
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - Use `mini-graph-card` for beautiful historical charts of any HA sensor — much richer than the native Graph widget for historical data

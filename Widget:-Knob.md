@@ -84,6 +84,29 @@ Like the Slider, the Knob publishes its value to the Flow System via `widgetRunt
 
 ---
 
+
+## Entity Binding
+
+- **Value** — set the knob position from a live entity state. Example: `{input_number.fan_speed}` or `{sensor.temperature;round(0)}`
+
+### Universal Style Bindings
+
+All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
+
+| Property | Example |
+|---|---|
+| `backgroundColor` | `{input_text.accent_color}` |
+| `backgroundImage` | `{input_text.wallpaper_url}` |
+| `borderColor` | `{input_text.border_color}` |
+| `borderStyle` | `{input_select.border_type}` |
+| `backgroundSize` | `{input_select.bg_size}` |
+| `backgroundPosition` | `{input_text.bg_position}` |
+| `backgroundRepeat` | `{input_select.bg_repeat}` |
+
+See [Entity Binding](Entity-Binding) for full binding syntax reference.
+
+---
+
 ## Tips
 
 - **Angle Offset: 180, Angle Range: 180** = a semicircle knob (like a classic thermostat)

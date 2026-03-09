@@ -41,12 +41,9 @@ You can combine static text and templates:
 Temperature: {sensor.kitchen_temp}°C
 ```
 
-### Using the Binding Picker
+### How to Enter a Binding
 
-Fields that support binding have a small **link icon** next to them. Click it to:
-1. Search and select an entity
-2. Optionally select a specific attribute (default is the primary state)
-3. The template is inserted for you automatically
+Type the binding expression directly into the text field in the Inspector. There is no picker UI — you write the expression manually. The widget resolves it live at runtime whenever the referenced entity changes.
 
 ---
 

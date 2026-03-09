@@ -53,13 +53,43 @@ Canvas UI works with several AI providers. All configuration is done inside Canv
 
 ## Generating a View
 
-1. Click the **🤖 AI** button in the toolbar
-2. The AI chat panel opens
-3. Describe your desired dashboard. Be specific:
-   - Mention entity IDs you want to use
-   - Describe the layout (left/right, top/bottom, centered)
-   - Specify colors, themes, or styles
-   - Mention any special widget types you want
+1. Click the **🤖 AI** button in the toolbar to open the AI chat panel
+2. Select a model from the dropdown at the top of the panel
+3. *(Optional)* Add context to help the AI (see below)
+4. Type your prompt in the message box and press **Enter** or click **Send**
+5. The AI processes your prompt through a multi-stage self-validating pipeline
+6. After each validation pass you can **Accept** the result or let it keep refining
+7. Clicking **Accept** places all generated widgets onto the canvas immediately
+
+---
+
+### Adding Entities
+
+Click the **Entities** button (list icon) to the left of the message box. An entity picker dialog opens where you can search and select any entities from your Home Assistant instance. The selected entities — including their friendly names, domains, current states, and attributes — are automatically included in the AI prompt as structured context, so the AI knows exactly what data it is working with without you having to type entity IDs manually.
+
+---
+
+### Referencing Selected Widgets
+
+If you want the AI to modify or work with specific widgets that already exist on your canvas, select those widgets first (click to select one, hold **Shift** or drag to select multiple). Then open the AI tab — the **widget list button** (list icon with a red badge showing the count) next to the message box becomes active. Click it to append the names of your selected widgets as text into the message box. You can then type your instruction around them, e.g.:
+
+> *"Resize the 'Temperature Gauge' and 'Humidity Gauge' to be the same height and align them to the top"*
+
+---
+
+### Attaching an Image Reference
+
+Click the **paperclip (attach) button** to the right of the message box to upload an image. Use this to give the AI a visual reference — for example:
+
+- Take a screenshot of an existing dashboard you want to recreate
+- Attach a mockup or sketch of a layout you designed
+- Use a photo of a physical panel you want to digitise
+
+The image is sent alongside your text prompt. The AI will use it as a layout and style reference when generating the view. The attach button turns green when an image is loaded; click the **×** on the preview thumbnail to remove it before sending.
+
+> **Note:** Image understanding requires a multimodal model (e.g. GPT-4o, LLaMA 3.2 Vision, or a vision-capable Ollama model). Text-only models will ignore the image.
+
+---
 
 ### Example prompts
 
@@ -82,11 +112,6 @@ Build a media control panel for media_player.living_room_tv.
 Include play/pause, volume slider, and source selector.
 Jarvis from Iron Man theme.
 ```
-
-4. Click **Generate** (or press Enter)
-5. The AI processes your prompt and returns a complete view definition
-6. **Preview** the result — you'll see the widgets appear on the canvas in preview mode
-7. Click **Accept** to apply the view to your canvas, or **Regenerate** to try again with the same or modified prompt
 
 ---
 

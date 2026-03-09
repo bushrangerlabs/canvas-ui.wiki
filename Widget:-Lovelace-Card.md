@@ -103,7 +103,9 @@ Custom HACS cards (mushroom, button-card, etc.) must be installed and loaded in 
 
 ## Card-Mod Styling
 
-If you have the `card-mod` HACS integration installed, you can use the **Card-Mod Styling** field to inject custom CSS into the card:
+> **Requirement:** The [card-mod](https://github.com/thomasloven/lovelace-card-mod) HACS integration must be installed and loaded for styling to work. Without it, the Card-Mod Styling field is silently ignored. Install it via HACS → Frontend → search "card-mod".
+
+Once card-mod is installed, use the **Card-Mod Styling** field to inject custom CSS into the card:
 
 ```yaml
 style: |

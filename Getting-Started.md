@@ -32,6 +32,8 @@ You are now in **Edit Mode** on your new empty canvas.
 
 Before placing any widgets you must set the canvas resolution. Canvas UI uses a fixed-size pixel canvas — the resolution defines its dimensions, and widgets cannot be placed until this is configured.
 
+The best way to determine the correct resolution for your display is to use the **Resolution Widget** — all newly created views include one automatically. Open the view in **Kiosk mode** in a browser on the device you plan to use, press **F11** to go full screen, and note the resolution shown in the Resolution Widget. You can then enter those exact values in the view settings.
+
 1. In the toolbar, click **Views** to open the Views panel
 2. Click the **Settings** (gear) icon next to your view name
 3. Set the **Width** and **Height** to match your target screen — e.g. `1920 × 1080` for a 1080p display or `1280 × 800` for a 10" tablet

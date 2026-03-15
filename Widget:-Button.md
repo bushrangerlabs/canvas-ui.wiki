@@ -47,7 +47,7 @@ A clickable button that can trigger Home Assistant services, navigate between vi
 | Service Domain | text | — | *(custom only)* e.g. `light` |
 | Service Name | text | — | *(custom only)* e.g. `turn_on` |
 | Service Data (JSON) | text | `{}` | *(custom only)* Extra service data, e.g. `{"brightness": 128}` |
-| Target View ID | text | — | *(navigation only)* ID of the view to navigate to |
+| Target View | text | — | *(navigation only)* View name or ID to navigate to. Spaces and hyphens both work (e.g. `My View` or `my-view`) |
 | URL | text | — | *(url only)* Full URL to open |
 | URL Target | select | `_blank` | *(url only)* `_blank` = new tab, `_self` = same tab |
 | MQTT Topic | text | — | *(mqtt only)* Topic to publish to |
@@ -93,31 +93,13 @@ A clickable button that can trigger Home Assistant services, navigate between vi
 
 ---
 
-
 ## Entity Binding
 
-The following fields support `{entity_id}` / `{entity_id.attribute}` binding expressions:
+The following fields support the `{entity_id}` / `{entity_id.attribute}` binding syntax:
 
-- **Button Text (label)** — show a dynamic label from an entity state. Example: `{light.bedroom.state;array(Turn Off,Turn On)}`
-- **Background Color** — change button color from an entity (entity must return a CSS color value)
-- **Text Color** — change label color from an entity
-- **Icon Color** — change icon tint from an entity
-
-### Universal Style Bindings
-
-All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
-
-| Property | Example |
-|---|---|
-| `backgroundColor` | `{input_text.accent_color}` |
-| `backgroundImage` | `{input_text.wallpaper_url}` |
-| `borderColor` | `{input_text.border_color}` |
-| `borderStyle` | `{input_select.border_type}` |
-| `backgroundSize` | `{input_select.bg_size}` |
-| `backgroundPosition` | `{input_text.bg_position}` |
-| `backgroundRepeat` | `{input_select.bg_repeat}` |
-
-See [Entity Binding](Entity-Binding) for full binding syntax reference.
+- **Button Text** — show a dynamic label from an entity state
+- **Background Color** — change color based on an entity (entity must return a hex color string)
+- **Text Color** — change text color based on an entity
 
 ---
 

@@ -11,10 +11,10 @@ Kiosk Mode displays a Canvas UI view in full-screen, with all navigation chrome,
 Navigate directly to the kiosk URL for any view:
 
 ```
-http://YOUR_HA_ADDRESS/local/canvas-ui/kiosk.html#VIEW_ID
+http://YOUR_HA_ADDRESS:8123/canvas-kiosk#VIEW_NAME
 ```
 
-Replace `VIEW_ID` with the ID of the view you want to display. You can find view IDs in the View Manager (toolbar → Views → hover over a view to see its ID).
+Replace `VIEW_NAME` with your view's name or ID. View names with spaces can be written with hyphens — both work (e.g. `My Dashboard` → `#My Dashboard` or `#my-dashboard`).
 
 ### Method 2 — Kiosk Panel (Sidebar)
 

@@ -22,7 +22,7 @@ Embed an external website, internal Canvas UI view, or entity URL inside a scrol
 |---|---|---|---|
 | URL Type | select | `external` | See URL Types above |
 | URL | text | — | *(external)* The URL to embed |
-| View ID | text | — | *(view)* Canvas UI view ID to embed |
+| View Name | text | — | *(view)* Canvas UI view name or ID to embed (spaces and hyphens both work) |
 | URL Entity | entity | — | *(entity)* Entity whose state contains the URL |
 | Allow Fullscreen | checkbox | true | Allow the embedded page to request fullscreen |
 | Sandbox | text | — | Iframe `sandbox` attribute value (advanced — leave blank for most use cases) |
@@ -49,29 +49,6 @@ Set **URL Type** to `view` and specify the **View ID**. Canvas UI constructs a k
 This is useful for:
 - A "screen-in-screen" effect showing a secondary camera or info panel
 - Embedding a specialized sub-view without full navigation
-
----
-
-
-## Entity Binding
-
-- **Entity ID** — can drive the displayed URL via the entity's `entity_picture` or `url` attribute.
-
-### Universal Style Bindings
-
-All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
-
-| Property | Example |
-|---|---|
-| `backgroundColor` | `{input_text.accent_color}` |
-| `backgroundImage` | `{input_text.wallpaper_url}` |
-| `borderColor` | `{input_text.border_color}` |
-| `borderStyle` | `{input_select.border_type}` |
-| `backgroundSize` | `{input_select.bg_size}` |
-| `backgroundPosition` | `{input_text.bg_position}` |
-| `backgroundRepeat` | `{input_select.bg_repeat}` |
-
-See [Entity Binding](Entity-Binding) for full binding syntax reference.
 
 ---
 

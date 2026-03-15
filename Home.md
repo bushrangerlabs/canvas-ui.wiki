@@ -41,6 +41,7 @@ Canvas UI is a fully custom, drag-and-drop dashboard builder for Home Assistant.
 | [Border](Widget:-Border) | | |
 | [Lovelace Card](Widget:-Lovelace-Card) | | |
 | [Resolution](Widget:-Resolution) | | |
+| [Screensaver](Widget:-Screensaver) | | |
 
 ---
 

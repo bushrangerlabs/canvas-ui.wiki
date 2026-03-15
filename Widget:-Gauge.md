@@ -39,9 +39,12 @@ A circular gauge for displaying numeric sensor values with configurable color zo
 ### Needle
 | Property | Type | Default | Description |
 |---|---|---|---|
-| Needle Only Mode | checkbox | false | Render only the needle — useful for overlaying on a custom background |
+| Needle Only Mode | checkbox | false | Render only the needle — useful for overlaying on a custom background. Pivot is always at the exact widget center. |
+| Needle Start Angle | number | -90 | *(needle only mode)* Angle in degrees at minimum value. 0° = pointing right, -90° = pointing up. |
+| Needle End Angle | number | 90 | *(needle only mode)* Angle in degrees at maximum value. |
 | Needle Type | select | `needle` | `needle`, `arrow`, or `blob` |
 | Needle Color | color | `#ffffff` | |
+| Needle Base Color | color | — | Color of the needle base/pivot diamond |
 | Needle Length | slider | 0.7 | Fraction of radius (0.3–1.0) |
 | Needle Width | number | 15 | Width in pixels (5–30) |
 | Elastic Animation | checkbox | true | Needle bounces slightly when it reaches the target value |
@@ -64,29 +67,6 @@ A circular gauge for displaying numeric sensor values with configurable color zo
 | Show Tick Labels | checkbox | true | Show min/max numbers at the arc ends |
 | Text Color | color | `#ffffff` | Color for all text labels |
 | Value Font Size | number | 24 | Size of the central value text (12–48) |
-
----
-
-
-## Entity Binding
-
-- **Entity ID** — drives the gauge needle from the entity's numeric state. The entity should return a number in the configured min–max range.
-
-### Universal Style Bindings
-
-All properties in the **Style** tab accept `{...}` binding expressions. These resolve live from entity state on every widget:
-
-| Property | Example |
-|---|---|
-| `backgroundColor` | `{input_text.accent_color}` |
-| `backgroundImage` | `{input_text.wallpaper_url}` |
-| `borderColor` | `{input_text.border_color}` |
-| `borderStyle` | `{input_select.border_type}` |
-| `backgroundSize` | `{input_select.bg_size}` |
-| `backgroundPosition` | `{input_text.bg_position}` |
-| `backgroundRepeat` | `{input_select.bg_repeat}` |
-
-See [Entity Binding](Entity-Binding) for full binding syntax reference.
 
 ---
 

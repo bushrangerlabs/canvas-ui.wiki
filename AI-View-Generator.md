@@ -56,7 +56,8 @@ pnpx coxy
 
 ### OpenAI
 - **API Key**: Your OpenAI API key
-- **Model**: e.g. `gpt-4o`, `gpt-4-turbo`
+- **Base URL**: Defaults to `https://api.openai.com/v1`. Change this to use [OpenRouter](https://openrouter.ai) (`https://openrouter.ai/api/v1`) or any other OpenAI-compatible endpoint
+- **Model**: e.g. `gpt-4o`, `gpt-4-turbo`, or any OpenRouter model slug (e.g. `anthropic/claude-3.5-sonnet`)
 
 5. Click **Test Connection** to verify the setup
 6. Click **Save**
@@ -156,3 +157,24 @@ Jarvis from Iron Man theme.
 ## Privacy Note
 
 Your prompt text and the generated canvas configuration JSON are sent to the AI backend you configured. Canvas UI does **not** send your HA credentials, entity states/history, or any other HA data to AI providers.
+
+---
+
+## Troubleshooting
+
+### "Timeout after Xs" error
+The AI took longer to respond than the configured limit. Fix:
+1. Open **AI Settings** (⚙️ → AI Settings)
+2. Increase **Request Timeout (seconds)** — default is 300s (5 min); try 600 for slow local models
+3. Click **Save**
+
+Local models (Ollama, Open WebUI) are the most common cause — a large model on modest hardware can easily exceed 3 minutes for complex prompts.
+
+### AI generates nothing / empty response
+- Check the model is loaded and responding (test with a simple prompt like "hello")
+- Make sure the correct model is selected in the AI panel dropdown
+- For Ollama: confirm the model is pulled (`ollama list`)
+
+### Changes don't appear on canvas after generation
+- The AI edits existing widgets in-place (preserving their IDs). If nothing changed, check if the AI response showed an error or score feedback in the chat.
+- Try clicking **Clear Chat** and re-prompting — a full context reset sometimes helps.

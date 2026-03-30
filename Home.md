@@ -35,11 +35,11 @@ Canvas UI is a fully custom, drag-and-drop dashboard builder for Home Assistant.
 | [Progress Bar](Widget:-Progress-Bar) | [Radio Button](Widget:-Radio-Button) | |
 | [Progress Circle](Widget:-Progress-Circle) | [Color Picker](Widget:-Color-Picker) | |
 | [Icon](Widget:-Icon) | [Keyboard](Widget:-Keyboard) | |
+| [Analog Clock](Widget:-Analog-Clock) | | |
 | [Digital Clock](Widget:-Digital-Clock) | | |
 | [Flip Clock](Widget:-Flip-Clock) | | |
 | [IFrame](Widget:-IFrame) | | |
 | [Border](Widget:-Border) | | |
-| [Shape](Widget:-Shape) | | |
 | [Lovelace Card](Widget:-Lovelace-Card) | | |
 | [Resolution](Widget:-Resolution) | | |
 | [Screensaver](Widget:-Screensaver) | | |
